@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Planetarium | Planets of the Solar System</title>
+  <meta name="description" content="Compare the planets of the Solar System with Big Planetarium's educational planet guide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky site navigation shared across the website -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="logo" href="index.html" aria-label="Big Planetarium home">
+        <span aria-hidden="true">🪐</span>
+        <span>Big Planetarium</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="index.html">Milky Way</a></li>
+        <li><a class="active" href="planets.html" aria-current="page">Planets</a></li>
+        <li><a href="explore.html">Explore</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Page header introduces the planet catalogue -->
+    <section class="page-hero compact-hero" aria-labelledby="planets-title">
+      <div class="hero-content fade-in">
+        <p class="eyebrow">Solar System archive</p>
+        <h1 id="planets-title">Our Solar System</h1>
+        <p class="hero-text">
+          Explore eight worlds, from cratered Mercury to wind-swept Neptune, using NASA-inspired educational data and CSS planet visuals.
+        </p>
+        <p class="source-note">
+          Planet learning reference:
+          <a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener">NASA Science Solar System Planets</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Flip-card planet grid shows facts on the front and deeper context on the back -->
+    <section class="section-wrap" aria-labelledby="planet-grid-title">
+      <div class="section-heading fade-in">
+        <p class="eyebrow">Planet cards</p>
+        <h2 id="planet-grid-title">Eight Worlds, Eight Stories</h2>
+        <p>
+          Focus or hover over a card to reveal a mission-style summary on the reverse side.
+        </p>
+      </div>
+
+      <div class="planet-grid">
+        <article class="planet-card fade-in" tabindex="0" aria-labelledby="mercury-title">
+          <div class="planet-card-inner">
+            <div class="planet-card-face planet-card-front">
+              <div class="planet-visual mercury" role="img" aria-label="CSS illustration of grey Mercury with a silver glow"></div>
+              <h3 id="mercury-title">Mercury</h3>
+              <ul>
+                <li>Smallest planet in the Solar System.</li>
+                <li>Completes an orbit in 88 Earth days.</li>
+                <li>Temperatures swing from extreme heat to deep cold.</li>
+              </ul>
+            </div>
+            <div class="planet-card-face planet-card-back">
+              <h3>Mercury Mission Note</h3>
+              <p>
+                Mercury is heavily cratered and has almost no atmosphere, so its surface preserves ancient impact history like a rocky archive.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="planet-card fade-in" tabindex="0" aria-labelledby="venus-title">
+          <div class="planet-card-inner">
+            <div class="planet-card-face planet-card-front">
+              <div class="planet-visual venus" role="img" aria-label="CSS illustration of golden Venus with a warm glow"></div>
+              <h3 id="venus-title">Venus</h3>
+              <ul>
+                <li>Hottest planet because of a runaway greenhouse effect.</li>
+                <li>Thick clouds contain droplets of sulfuric acid.</li>
+                <li>Rotates backward compared with most planets.</li>
+              </ul>
+            </div>
+            <div class="planet-card-face planet-card-back">
+              <h3>Venus Mission Note</h3>
+              <p>
+                Venus is close to Earth in size, but its dense carbon dioxide atmosphere makes the surface hot enough to melt lead.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="planet-card fade-in" tabindex="0" aria-labelledby="earth-title">
+          <div class="planet-card-inner">
+            <div class="planet-card-face planet-card-front">
+              <div class="planet-visual earth" role="img" aria-label="CSS illustration of blue and green Earth with an electric glow"></div>
+              <h3 id="earth-title">Earth</h3>
+              <ul>
+                <li>Only known world with life and surface oceans.</li>
+                <li>Protected by a magnetic field and layered atmosphere.</li>
+                <li>Has one large natural satellite, the Moon.</li>
+              </ul>
+            </div>
+            <div class="planet-card-face planet-card-back">
+              <h3>Earth Mission Note</h3>
+              <p>
+                Plate tectonics, liquid water, and atmospheric chemistry make Earth a rare laboratory for habitability studies.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="planet-card fade-in" tabindex="0" aria-labelledby="mars-title">
+          <div class="planet-card-inner">
+            <div class="planet-card-face planet-card-front">
+              <div class="planet-visual mars" role="img" aria-label="CSS illustration of red Mars with a copper glow"></div>
+              <h3 id="mars-title">Mars</h3>
+              <ul>
+                <li>Iron oxide dust gives Mars its red colour.</li>
+                <li>Home to Olympus Mons, a giant shield volcano.</li>
+                <li>Has two small moons: Phobos and Deimos.</li>
+              </ul>
+            </div>
+            <div class="planet-card-face planet-card-back">
+              <h3>Mars Mission Note</h3>
+              <p>
+                Ancient riverbeds, polar ice, and rover chemistry suggest Mars once had environments that were wetter than today.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="planet-card fade-in" tabindex="0" aria-labelledby="jupiter-title">
+          <div class="planet-card-inner">
+            <div class="planet-card-face planet-card-front">
+              <div class="planet-visual jupiter" role="img" aria-label="CSS illustration of striped Jupiter with a bright amber glow"></div>
+              <h3 id="jupiter-title">Jupiter</h3>
+              <ul>
+                <li>Largest planet, with powerful storms and bands.</li>
+                <li>The Great Red Spot is a long-lived storm system.</li>
+                <li>NASA Space Place lists 95 known moons.</li>
+              </ul>
+            </div>
+            <div class="planet-card-face planet-card-back">
+              <h3>Jupiter Mission Note</h3>
+              <p>
+                Jupiter's huge gravity shapes asteroid paths, moon systems, and the architecture of the outer Solar System.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="planet-card fade-in" tabindex="0" aria-labelledby="saturn-title">
+          <div class="planet-card-inner">
+            <div class="planet-card-face planet-card-front">
+              <div class="planet-visual saturn" role="img" aria-label="CSS illustration of ringed Saturn with a pale gold glow"></div>
+              <h3 id="saturn-title">Saturn</h3>
+              <ul>
+                <li>Famous for bright rings made of ice and rock.</li>
+                <li>Less dense than water as an overall planet.</li>
+                <li>NASA Space Place lists 274 moons as of 2025.</li>
+              </ul>
+            </div>
+            <div class="planet-card-face planet-card-back">
+              <h3>Saturn Mission Note</h3>
+              <p>
+                Titan has a thick atmosphere, while Enceladus sprays icy plumes from a hidden ocean beneath its crust.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="planet-card fade-in" tabindex="0" aria-labelledby="uranus-title">
+          <div class="planet-card-inner">
+            <div class="planet-card-face planet-card-front">
+              <div class="planet-visual uranus" role="img" aria-label="CSS illustration of cyan Uranus with an icy glow"></div>
+              <h3 id="uranus-title">Uranus</h3>
+              <ul>
+                <li>Rotates on its side with a 98-degree axial tilt.</li>
+                <li>Methane helps create its blue-green colour.</li>
+                <li>NASA Space Place lists 28 known moons.</li>
+              </ul>
+            </div>
+            <div class="planet-card-face planet-card-back">
+              <h3>Uranus Mission Note</h3>
+              <p>
+                Uranus is an ice giant, meaning water, methane, and ammonia-rich materials influence its interior structure.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="planet-card fade-in" tabindex="0" aria-labelledby="neptune-title">
+          <div class="planet-card-inner">
+            <div class="planet-card-face planet-card-front">
+              <div class="planet-visual neptune" role="img" aria-label="CSS illustration of deep blue Neptune with a vivid glow"></div>
+              <h3 id="neptune-title">Neptune</h3>
+              <ul>
+                <li>Farthest major planet from the Sun.</li>
+                <li>Has some of the fastest winds measured on a planet.</li>
+                <li>NASA Space Place lists 16 known moons.</li>
+              </ul>
+            </div>
+            <div class="planet-card-face planet-card-back">
+              <h3>Neptune Mission Note</h3>
+              <p>
+                Neptune's moon Triton orbits backward, hinting that it may once have been captured from the Kuiper Belt.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive JavaScript comparison tool for planet data -->
+    <section class="section-wrap comparison-section" aria-labelledby="comparison-title">
+      <div class="section-heading fade-in">
+        <p class="eyebrow">Compare</p>
+        <h2 id="comparison-title">Planet Comparison</h2>
+        <p id="comparison-help">
+          Select two planets to compare diameter, average distance from the Sun, and known moon count.
+        </p>
+      </div>
+
+      <form class="comparison-controls fade-in" aria-describedby="comparison-help">
+        <div class="field-group">
+          <label for="planet-one">First planet</label>
+          <select id="planet-one" name="planet-one">
+            <option value="Mercury">Mercury</option>
+            <option value="Venus">Venus</option>
+            <option value="Earth" selected>Earth</option>
+            <option value="Mars">Mars</option>
+            <option value="Jupiter">Jupiter</option>
+            <option value="Saturn">Saturn</option>
+            <option value="Uranus">Uranus</option>
+            <option value="Neptune">Neptune</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="planet-two">Second planet</label>
+          <select id="planet-two" name="planet-two">
+            <option value="Mercury">Mercury</option>
+            <option value="Venus">Venus</option>
+            <option value="Earth">Earth</option>
+            <option value="Mars" selected>Mars</option>
+            <option value="Jupiter">Jupiter</option>
+            <option value="Saturn">Saturn</option>
+            <option value="Uranus">Uranus</option>
+            <option value="Neptune">Neptune</option>
+          </select>
+        </div>
+        <button class="secondary-button" id="compare-button" type="button" aria-label="Compare the selected planets">Compare Planets</button>
+      </form>
+
+      <div class="comparison-results fade-in" id="comparison-results" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Footer navigation provides persistent page links -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span aria-hidden="true">🪐</span> Big Planetarium, Bristol</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Milky Way</a>
+        <a href="planets.html">Planets</a>
+        <a href="explore.html">Explore</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

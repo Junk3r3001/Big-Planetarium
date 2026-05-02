@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Planetarium | Milky Way Overview</title>
+  <meta name="description" content="Big Planetarium is a Bristol-based educational planetarium exploring the Milky Way, planets, and space science.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky site navigation shared across the website -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="logo" href="index.html" aria-label="Big Planetarium home">
+        <span aria-hidden="true">🪐</span>
+        <span>Big Planetarium</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a class="active" href="index.html" aria-current="page">Milky Way</a></li>
+        <li><a href="planets.html">Planets</a></li>
+        <li><a href="explore.html">Explore</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero section introduces Big Planetarium with a cinematic star field -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content fade-in">
+        <p class="eyebrow">Bristol's immersive astronomy classroom</p>
+        <h1 id="hero-title">Welcome to Big Planetarium</h1>
+        <p class="hero-text">
+          Step into the Milky Way and discover the stars, dust clouds, and planetary systems that shape our cosmic neighbourhood.
+        </p>
+        <a class="primary-cta" href="planets.html" aria-label="Start exploring the planets of the Solar System">Start Exploring</a>
+      </div>
+    </section>
+
+    <!-- Milky Way information cards explain core galaxy concepts -->
+    <section class="section-wrap" aria-labelledby="milky-way-title">
+      <div class="section-heading fade-in">
+        <p class="eyebrow">Galaxy briefing</p>
+        <h2 id="milky-way-title">Inside the Milky Way</h2>
+        <p>
+          Our home galaxy is a vast barred spiral system containing hundreds of billions of stars, including the Sun.
+        </p>
+      </div>
+
+      <div class="card-grid info-grid">
+        <article class="info-card fade-in">
+          <span class="card-icon" aria-hidden="true">✦</span>
+          <h3>Formation</h3>
+          <p>
+            The Milky Way grew over more than 13 billion years as gas clouds collapsed, stars ignited, and smaller galaxies merged into its halo.
+          </p>
+        </article>
+        <article class="info-card fade-in">
+          <span class="card-icon" aria-hidden="true">◎</span>
+          <h3>Size</h3>
+          <p>
+            Its bright stellar disk spans roughly 100,000 light years, while a wider dark matter halo extends far beyond the visible galaxy.
+          </p>
+        </article>
+        <article class="info-card fade-in">
+          <span class="card-icon" aria-hidden="true">☄</span>
+          <h3>Structure</h3>
+          <p>
+            A central bar, spiral arms, star-forming nebulae, and a supermassive black hole all work together in a dynamic cosmic system.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Video preview avoids broken local-file YouTube embeds and links to the captioned video -->
+    <section class="section-wrap video-section" aria-labelledby="video-title">
+      <div class="section-heading fade-in">
+        <p class="eyebrow">Watch</p>
+        <h2 id="video-title">A Tour of the Milky Way</h2>
+        <p>
+          Use this short video as a launch point before exploring the planets and interactive learning tools.
+        </p>
+      </div>
+      <div class="video-shell video-fallback-card fade-in">
+        <img
+          class="video-thumbnail"
+          src="https://img.youtube.com/vi/N9qZFD1NkhI/hqdefault.jpg"
+          alt="Milky Way galaxy educational video thumbnail from YouTube">
+        <div class="video-overlay">
+          <div class="video-content">
+            <span class="video-play-icon" aria-hidden="true"></span>
+            <h3>Milky Way Galaxy Tour</h3>
+            <p>
+              YouTube blocks some embedded players on local files, so this preview opens the real captioned video directly.
+            </p>
+            <a class="primary-cta" href="https://www.youtube.com/watch?v=N9qZFD1NkhI" target="_blank" rel="noopener" aria-label="Watch the Milky Way galaxy tour video on YouTube">
+              Watch on YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+      <p class="caption-note fade-in">
+        Captions are available on YouTube for this video.
+      </p>
+    </section>
+
+    <!-- Pure CSS animated solar system diagram -->
+    <section class="section-wrap solar-section" aria-labelledby="solar-title">
+      <div class="section-heading fade-in">
+        <p class="eyebrow">Motion lab</p>
+        <h2 id="solar-title">Orbit Dance</h2>
+        <p>
+          A simplified CSS model shows planets circling the Sun at different speeds, echoing the rhythm of the Solar System.
+        </p>
+      </div>
+
+      <div class="solar-system-diagram fade-in" role="img" aria-label="Animated diagram of planets orbiting a glowing Sun">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="orbit orbit-one" aria-hidden="true"><span class="planet-dot mercury-dot"></span></div>
+        <div class="orbit orbit-two" aria-hidden="true"><span class="planet-dot venus-dot"></span></div>
+        <div class="orbit orbit-three" aria-hidden="true"><span class="planet-dot earth-dot"></span></div>
+        <div class="orbit orbit-four" aria-hidden="true"><span class="planet-dot mars-dot"></span></div>
+        <div class="orbit orbit-five" aria-hidden="true"><span class="planet-dot jupiter-dot"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer navigation provides persistent page links -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span aria-hidden="true">🪐</span> Big Planetarium, Bristol</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Milky Way</a>
+        <a href="planets.html">Planets</a>
+        <a href="explore.html">Explore</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

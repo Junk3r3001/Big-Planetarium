@@ -1,0 +1,1258 @@
+/* Theme variables and global design tokens */
+:root {
+  --color-black: #0a0a0f;
+  --color-navy: #0d1b2a;
+  --color-purple: #7b2fff;
+  --color-blue: #00c8ff;
+  --color-white: #ffffff;
+  --color-light: #d8e3f0;
+  --color-muted: #a9b8ca;
+  --color-panel: rgba(var(--rgb-navy), 0.82);
+  --color-panel-strong: rgba(var(--rgb-panel-strong), 0.94);
+  --color-border: rgba(var(--rgb-blue), 0.28);
+  --color-success: #42f59b;
+  --color-danger: #ff5c7a;
+  --color-warning: #ffd166;
+  --color-mercury-light: #e1ddd5;
+  --color-mercury-mid: #928a82;
+  --color-mercury-dark: #4c4a50;
+  --color-mercury-glow: #b7b1a6;
+  --color-venus-light: #fff3bd;
+  --color-venus-mid: #d7a853;
+  --color-venus-dark: #8a6232;
+  --color-venus-glow: #e5bd73;
+  --color-earth-cloud: #f8ffff;
+  --color-earth-land-one: #4bc76e;
+  --color-earth-land-two: #48b863;
+  --color-earth-ocean-light: #66e2ff;
+  --color-earth-ocean-mid: #1b75d0;
+  --color-earth-ocean-dark: #0d3f8f;
+  --color-mars-light: #ffc09b;
+  --color-mars-mid: #ee8a58;
+  --color-mars-dark: #632923;
+  --color-mars-crater: #8a372c;
+  --color-mars-glow: #d46b45;
+  --color-jupiter-one: #c98951;
+  --color-jupiter-two: #f1d09a;
+  --color-jupiter-three: #a25c35;
+  --color-jupiter-four: #ead1a5;
+  --color-jupiter-five: #8d4e32;
+  --color-jupiter-six: #f4d8ad;
+  --color-jupiter-seven: #b56d3e;
+  --color-jupiter-glow: #d39b67;
+  --color-saturn-light: #fff1bd;
+  --color-saturn-mid: #d3b16f;
+  --color-saturn-dark: #8f7241;
+  --color-saturn-ring: #eedcae;
+  --color-saturn-glow: #e5cb8a;
+  --color-uranus-light: #e7ffff;
+  --color-uranus-mid: #84dbe9;
+  --color-uranus-dark: #4aa8bc;
+  --color-neptune-light: #8bd7ff;
+  --color-neptune-mid: #295fe7;
+  --color-neptune-dark: #132c8f;
+  --color-neptune-glow: #2b70ff;
+  --color-sun-orange: #ff7b00;
+  --rgb-black: 10, 10, 15;
+  --rgb-navy: 13, 27, 42;
+  --rgb-panel-strong: 18, 35, 55;
+  --rgb-purple: 123, 47, 255;
+  --rgb-blue: 0, 200, 255;
+  --rgb-white: 255, 255, 255;
+  --rgb-light: 216, 227, 240;
+  --rgb-warning: 255, 209, 102;
+  --rgb-mercury-glow: 183, 177, 166;
+  --rgb-venus-glow: 229, 189, 115;
+  --rgb-mars-glow: 212, 107, 69;
+  --rgb-jupiter-glow: 211, 155, 103;
+  --rgb-saturn-glow: 229, 203, 138;
+  --rgb-saturn-ring: 238, 220, 174;
+  --rgb-uranus-glow: 132, 219, 233;
+  --rgb-neptune-glow: 43, 112, 255;
+  --font-heading: "Orbitron", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --shadow-blue: 0 0 28px rgba(var(--rgb-blue), 0.35);
+  --shadow-purple: 0 0 32px rgba(var(--rgb-purple), 0.42);
+  --radius: 8px;
+  --max-width: 1180px;
+}
+
+/* Base reset and page-level star field */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--color-light);
+  background:
+    radial-gradient(circle at top left, rgba(var(--rgb-purple), 0.2), transparent 34rem),
+    radial-gradient(circle at bottom right, rgba(var(--rgb-blue), 0.16), transparent 30rem),
+    linear-gradient(135deg, var(--color-black), var(--color-navy) 68%, var(--color-black));
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  opacity: 1;
+  overflow-x: hidden;
+  position: relative;
+  animation: pageFadeIn 280ms ease both;
+  transition: opacity 180ms ease;
+}
+
+body.page-exiting {
+  opacity: 0;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(var(--rgb-white), 0.95) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 18%, rgba(var(--rgb-blue), 0.75) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 42% 72%, rgba(var(--rgb-white), 0.65) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 88% 64%, rgba(var(--rgb-purple), 0.75) 0 1px, transparent 1.8px);
+  background-size: 220px 220px, 310px 310px, 260px 260px, 380px 380px;
+  animation: twinkleStars 7s ease-in-out infinite alternate;
+}
+
+body::after {
+  z-index: -3;
+  opacity: 0.45;
+  transform: scale(1.15);
+  animation-duration: 11s;
+}
+
+main {
+  min-height: 70vh;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-white);
+}
+
+button,
+select,
+a {
+  font: inherit;
+}
+
+button,
+select {
+  min-height: 44px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-warning);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--color-black);
+  background: var(--color-blue);
+}
+
+/* Accessibility skip link */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  color: var(--color-black);
+  background: var(--color-white);
+  border-radius: var(--radius);
+  font-weight: 700;
+  transform: translateY(-150%);
+  transition: transform 180ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Shared navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(var(--rgb-black), 0.86);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(16px);
+}
+
+.navbar {
+  width: min(100% - 2rem, var(--max-width));
+  min-height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  color: var(--color-light);
+  border-radius: 6px;
+  font-weight: 700;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-white);
+  background: rgba(var(--rgb-purple), 0.2);
+  box-shadow: inset 0 -2px 0 var(--color-blue);
+}
+
+.nav-toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  color: var(--color-white);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--color-white);
+  border-radius: 999px;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: "";
+}
+
+.hamburger::before {
+  transform: translateY(-7px);
+}
+
+.hamburger::after {
+  transform: translateY(5px);
+}
+
+.nav-toggle[aria-expanded="true"] .hamburger {
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .hamburger::before {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .hamburger::after {
+  transform: translateY(-2px) rotate(-90deg);
+}
+
+/* Hero and page heading sections */
+.hero,
+.page-hero {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  place-items: center;
+  padding: 6rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before,
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 8% 10%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at center, rgba(var(--rgb-blue), 0.18), transparent 22rem),
+    radial-gradient(circle at 54% 48%, rgba(var(--rgb-purple), 0.22), transparent 18rem);
+  filter: blur(2px);
+}
+
+.compact-hero {
+  min-height: 48vh;
+  padding-block: 5rem;
+}
+
+.hero-content {
+  width: min(920px, 100%);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  color: var(--color-blue);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  line-height: 1.15;
+}
+
+h1 {
+  max-width: 980px;
+  margin: 0 auto;
+  font-size: clamp(2.7rem, 8vw, 6.5rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 28px rgba(var(--rgb-blue), 0.45);
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.03em;
+}
+
+h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.hero-text {
+  max-width: 760px;
+  margin: 1.35rem auto 2rem;
+  color: var(--color-light);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.primary-cta,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.2rem;
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-purple), var(--color-blue));
+  border: 0;
+  border-radius: 6px;
+  font-weight: 800;
+  box-shadow: var(--shadow-purple);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.primary-cta:hover,
+.secondary-button:hover {
+  color: var(--color-white);
+  transform: translateY(-2px);
+  filter: saturate(1.16);
+  box-shadow: var(--shadow-blue);
+}
+
+.secondary-button {
+  background: rgba(var(--rgb-blue), 0.12);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+}
+
+.button-reset {
+  font-family: var(--font-body);
+}
+
+/* Shared layout sections and animated cards */
+.section-wrap {
+  width: min(100% - 2rem, var(--max-width));
+  margin: 0 auto;
+  padding: 5rem 0;
+}
+
+.section-heading {
+  max-width: 780px;
+  margin-bottom: 2rem;
+}
+
+.section-heading p:last-child {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.info-card,
+.quiz-panel,
+.fact-panel,
+.accordion-item,
+.comparison-results,
+.planet-card-face {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 70px rgba(var(--rgb-black), 0.26);
+}
+
+.info-card {
+  padding: 1.4rem;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.info-card:hover,
+.planet-card:hover .planet-card-face,
+.planet-card:focus .planet-card-face,
+.accordion-item:hover {
+  border-color: rgba(var(--rgb-blue), 0.7);
+  box-shadow: var(--shadow-blue);
+}
+
+.info-card:hover {
+  transform: translateY(-6px);
+}
+
+.card-icon {
+  display: inline-grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  place-items: center;
+  color: var(--color-white);
+  background: rgba(var(--rgb-purple), 0.22);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  font-size: 1.55rem;
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.fade-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+body.loaded .fade-in {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+body.loaded .fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Video preview and fallback link */
+.video-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-blue);
+  aspect-ratio: 16 / 9;
+}
+
+.video-shell iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-fallback-card {
+  display: grid;
+  min-height: clamp(280px, 44vw, 520px);
+  background:
+    radial-gradient(circle at 35% 25%, rgba(var(--rgb-purple), 0.32), transparent 24rem),
+    linear-gradient(135deg, var(--color-black), var(--color-navy));
+}
+
+.video-fallback-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(var(--rgb-black), 0.9), rgba(var(--rgb-navy), 0.54)),
+    radial-gradient(circle at 72% 38%, rgba(var(--rgb-blue), 0.18), transparent 18rem);
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+  filter: saturate(1.2) contrast(1.08);
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.video-content {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  max-width: 560px;
+}
+
+.video-content h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 4vw, 2.3rem);
+}
+
+.video-content p {
+  margin: 0 0 0.35rem;
+  color: var(--color-light);
+}
+
+.video-play-icon {
+  width: 76px;
+  aspect-ratio: 1;
+  position: relative;
+  border: 2px solid var(--color-blue);
+  border-radius: 50%;
+  box-shadow: var(--shadow-blue);
+}
+
+.video-play-icon::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 22px solid var(--color-white);
+  transform: translate(-40%, -50%);
+}
+
+.caption-note {
+  color: var(--color-muted);
+  margin-top: 0.9rem;
+}
+
+/* Pure CSS solar system model */
+.solar-system-diagram {
+  width: min(620px, 92vw);
+  aspect-ratio: 1;
+  margin: 2rem auto 0;
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(var(--rgb-warning), 0.12), transparent 18%),
+    rgba(var(--rgb-navy), 0.42);
+  box-shadow: inset 0 0 60px rgba(var(--rgb-blue), 0.14), var(--shadow-purple);
+}
+
+.sun {
+  position: absolute;
+  width: 68px;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--color-white), var(--color-warning) 32%, var(--color-sun-orange) 72%);
+  box-shadow: 0 0 46px rgba(var(--rgb-warning), 0.88);
+  transform: translate(-50%, -50%);
+}
+
+.orbit {
+  position: absolute;
+  inset: var(--orbit-inset);
+  border: 1px solid rgba(var(--rgb-light), 0.2);
+  border-radius: 50%;
+  animation: orbitSpin var(--orbit-speed) linear infinite;
+}
+
+.orbit-one {
+  --orbit-inset: 38%;
+  --orbit-speed: 5s;
+}
+
+.orbit-two {
+  --orbit-inset: 30%;
+  --orbit-speed: 8s;
+}
+
+.orbit-three {
+  --orbit-inset: 22%;
+  --orbit-speed: 12s;
+}
+
+.orbit-four {
+  --orbit-inset: 14%;
+  --orbit-speed: 17s;
+}
+
+.orbit-five {
+  --orbit-inset: 6%;
+  --orbit-speed: 25s;
+}
+
+.planet-dot {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 12px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.mercury-dot {
+  background: var(--color-mercury-glow);
+  box-shadow: 0 0 12px var(--color-mercury-glow);
+}
+
+.venus-dot {
+  width: 15px;
+  background: var(--color-venus-glow);
+  box-shadow: 0 0 14px var(--color-venus-glow);
+}
+
+.earth-dot {
+  width: 16px;
+  background: var(--color-blue);
+  box-shadow: 0 0 16px var(--color-blue);
+}
+
+.mars-dot {
+  width: 14px;
+  background: var(--color-mars-glow);
+  box-shadow: 0 0 14px var(--color-mars-glow);
+}
+
+.jupiter-dot {
+  width: 24px;
+  background: var(--color-jupiter-glow);
+  box-shadow: 0 0 18px var(--color-jupiter-glow);
+}
+
+/* Planet page cards and CSS planet visuals */
+.source-note {
+  max-width: 720px;
+  margin: 1rem auto 0;
+  color: var(--color-muted);
+}
+
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.planet-card {
+  min-height: 390px;
+  perspective: 1100px;
+  outline: none;
+}
+
+.planet-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  transform-style: preserve-3d;
+  transition: transform 650ms ease;
+}
+
+.planet-card:hover .planet-card-inner,
+.planet-card:focus .planet-card-inner,
+.planet-card:focus-within .planet-card-inner {
+  transform: rotateY(180deg);
+}
+
+.planet-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1.35rem;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.planet-card-back {
+  justify-content: center;
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+.planet-card ul {
+  width: 100%;
+  padding-left: 1.2rem;
+  margin: 0.6rem 0 0;
+  color: var(--color-light);
+}
+
+.planet-card li + li {
+  margin-top: 0.55rem;
+}
+
+.planet-card p {
+  margin: 0;
+  color: var(--color-light);
+}
+
+.planet-visual {
+  width: 118px;
+  aspect-ratio: 1;
+  margin: 0.25rem 0 1.2rem;
+  border-radius: 50%;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.mercury {
+  background: radial-gradient(circle at 35% 30%, var(--color-mercury-light), var(--color-mercury-mid) 48%, var(--color-mercury-dark) 100%);
+  box-shadow: 0 0 28px rgba(var(--rgb-mercury-glow), 0.74);
+}
+
+.venus {
+  background: radial-gradient(circle at 35% 30%, var(--color-venus-light), var(--color-venus-mid) 50%, var(--color-venus-dark) 100%);
+  box-shadow: 0 0 30px rgba(var(--rgb-venus-glow), 0.8);
+}
+
+.earth {
+  background:
+    radial-gradient(circle at 65% 40%, color-mix(in srgb, var(--color-earth-land-one) 95%, transparent) 0 13%, transparent 14%),
+    radial-gradient(circle at 32% 60%, color-mix(in srgb, var(--color-earth-land-two) 90%, transparent) 0 16%, transparent 17%),
+    radial-gradient(circle at 42% 34%, var(--color-earth-cloud) 0 8%, transparent 9%),
+    radial-gradient(circle at 35% 30%, var(--color-earth-ocean-light), var(--color-earth-ocean-mid) 52%, var(--color-earth-ocean-dark) 100%);
+  box-shadow: 0 0 34px rgba(var(--rgb-blue), 0.8);
+}
+
+.mars {
+  background:
+    radial-gradient(circle at 30% 32%, var(--color-mars-light), transparent 18%),
+    radial-gradient(circle at 65% 62%, var(--color-mars-crater), transparent 16%),
+    radial-gradient(circle at 35% 30%, var(--color-mars-mid), var(--color-mars-glow) 58%, var(--color-mars-dark) 100%);
+  box-shadow: 0 0 30px rgba(var(--rgb-mars-glow), 0.78);
+}
+
+.jupiter {
+  background:
+    linear-gradient(180deg, var(--color-jupiter-one) 0 13%, var(--color-jupiter-two) 13% 26%, var(--color-jupiter-three) 26% 36%, var(--color-jupiter-four) 36% 50%, var(--color-jupiter-five) 50% 64%, var(--color-jupiter-six) 64% 78%, var(--color-jupiter-seven) 78% 100%);
+  box-shadow: 0 0 34px rgba(var(--rgb-jupiter-glow), 0.84);
+}
+
+.saturn {
+  background: radial-gradient(circle at 35% 35%, var(--color-saturn-light), var(--color-saturn-mid) 55%, var(--color-saturn-dark) 100%);
+  box-shadow: 0 0 34px rgba(var(--rgb-saturn-glow), 0.8);
+}
+
+.saturn::after {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 170px;
+  height: 38px;
+  border: 8px solid color-mix(in srgb, var(--color-saturn-ring) 86%, transparent);
+  border-left-color: rgba(var(--rgb-saturn-ring), 0.22);
+  border-right-color: rgba(var(--rgb-saturn-ring), 0.22);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+}
+
+.uranus {
+  background: radial-gradient(circle at 35% 35%, var(--color-uranus-light), var(--color-uranus-mid) 52%, var(--color-uranus-dark) 100%);
+  box-shadow: 0 0 34px rgba(var(--rgb-uranus-glow), 0.82);
+}
+
+.neptune {
+  background: radial-gradient(circle at 35% 35%, var(--color-neptune-light), var(--color-neptune-mid) 56%, var(--color-neptune-dark) 100%);
+  box-shadow: 0 0 34px rgba(var(--rgb-neptune-glow), 0.86);
+}
+
+/* Planet comparison tool */
+.comparison-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(var(--rgb-black), 0.5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.field-group {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field-group label {
+  color: var(--color-white);
+  font-weight: 800;
+}
+
+.field-group select {
+  width: 100%;
+  color: var(--color-white);
+  background: var(--color-panel-strong);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.comparison-results {
+  margin-top: 1.25rem;
+  padding: 1.3rem;
+}
+
+.comparison-results h3 {
+  margin-bottom: 1rem;
+}
+
+.comparison-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.comparison-metric {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.metric-label {
+  color: var(--color-white);
+  font-weight: 800;
+}
+
+.metric-bars {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.metric-bar-row {
+  display: grid;
+  grid-template-columns: minmax(82px, 0.3fr) 1fr minmax(130px, 0.45fr);
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.bar-track {
+  min-height: 14px;
+  overflow: hidden;
+  background: rgba(var(--rgb-light), 0.14);
+  border-radius: 999px;
+}
+
+.bar-fill {
+  min-height: 14px;
+  width: var(--bar-width);
+  background: linear-gradient(90deg, var(--color-purple), var(--color-blue));
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(var(--rgb-blue), 0.48);
+}
+
+/* Quiz, random facts, and glossary */
+.quiz-panel,
+.fact-panel {
+  padding: 1.4rem;
+}
+
+.quiz-topline,
+.fact-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.score-counter {
+  margin: 0;
+  color: var(--color-white);
+  background: rgba(var(--rgb-blue), 0.14);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  font-weight: 800;
+}
+
+.quiz-container {
+  display: grid;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.question-card {
+  padding: 1rem;
+  background: rgba(var(--rgb-black), 0.46);
+  border: 1px solid rgba(var(--rgb-light), 0.16);
+  border-radius: var(--radius);
+}
+
+.question-card h3 {
+  margin-bottom: 0.9rem;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.quiz-option {
+  min-height: 48px;
+  padding: 0.75rem;
+  color: var(--color-light);
+  background: rgba(var(--rgb-navy), 0.92);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.quiz-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-blue);
+}
+
+.quiz-option.correct {
+  color: var(--color-black);
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.quiz-option.wrong {
+  color: var(--color-white);
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.feedback {
+  min-height: 1.6rem;
+  margin: 0.7rem 0 0;
+  color: var(--color-light);
+  font-weight: 700;
+}
+
+.fact-panel {
+  background:
+    linear-gradient(135deg, rgba(var(--rgb-purple), 0.18), rgba(var(--rgb-blue), 0.1)),
+    var(--color-panel);
+}
+
+.fact-output {
+  max-width: 720px;
+  margin: 0.6rem 0 0;
+  color: var(--color-light);
+  font-size: 1.1rem;
+}
+
+.accordion {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.accordion-item {
+  overflow: hidden;
+}
+
+.accordion-item h3 {
+  margin: 0;
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  color: var(--color-white);
+  background: transparent;
+  border: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion-trigger::after {
+  content: "+";
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: var(--color-blue);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  font-family: var(--font-body);
+}
+
+.accordion-trigger[aria-expanded="true"]::after {
+  content: "-";
+}
+
+.accordion-panel {
+  padding: 0 1rem 1rem;
+  color: var(--color-muted);
+}
+
+.accordion-panel p {
+  margin: 0;
+}
+
+/* Shared footer */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background: rgba(var(--rgb-black), 0.9);
+}
+
+.footer-inner {
+  width: min(100% - 2rem, var(--max-width));
+  min-height: 104px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-inner p {
+  margin: 0;
+  color: var(--color-white);
+  font-weight: 800;
+}
+
+.footer-inner nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-inner a {
+  color: var(--color-light);
+  font-weight: 700;
+}
+
+.footer-inner a:hover {
+  color: var(--color-blue);
+}
+
+/* Animations */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes twinkleStars {
+  0% {
+    opacity: 0.5;
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(-12px, 10px, 0);
+  }
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive layouts */
+@media (max-width: 980px) {
+  .card-grid,
+  .planet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .comparison-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-bar-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 66px;
+  }
+
+  .nav-toggle {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 66px;
+    right: 1rem;
+    left: 1rem;
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.75rem;
+    background: rgba(var(--rgb-black), 0.96);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-purple);
+    transform: translateY(-140%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-links a {
+    width: 100%;
+  }
+
+  .hero,
+  .page-hero {
+    min-height: calc(92vh - 66px);
+    padding-block: 4rem;
+  }
+
+  .compact-hero {
+    min-height: 42vh;
+  }
+
+  .section-wrap {
+    padding: 3.6rem 0;
+  }
+
+  .quiz-topline,
+  .fact-panel,
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solar-system-diagram {
+    width: min(460px, 92vw);
+  }
+}
+
+@media (max-width: 560px) {
+  .card-grid,
+  .planet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 14vw, 3.9rem);
+  }
+
+  .planet-card,
+  .planet-card-inner {
+    min-height: 420px;
+  }
+
+  .planet-visual {
+    width: 104px;
+  }
+
+  .saturn::after {
+    width: 150px;
+  }
+
+  .footer-inner {
+    padding-block: 1.4rem;
+  }
+}
+
+/* Reduced-motion support keeps content accessible for motion-sensitive users */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  body {
+    opacity: 1;
+  }
+
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
+}

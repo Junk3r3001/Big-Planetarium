@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Planetarium | Explore and Learn</title>
+  <meta name="description" content="Test your space knowledge with Big Planetarium's quiz, facts, and astronomy glossary.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky site navigation shared across the website -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="logo" href="index.html" aria-label="Big Planetarium home">
+        <span aria-hidden="true">🪐</span>
+        <span>Big Planetarium</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="index.html">Milky Way</a></li>
+        <li><a href="planets.html">Planets</a></li>
+        <li><a class="active" href="explore.html" aria-current="page">Explore</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Page header frames the interactive learning activities -->
+    <section class="page-hero compact-hero" aria-labelledby="explore-title">
+      <div class="hero-content fade-in">
+        <p class="eyebrow">Learning console</p>
+        <h1 id="explore-title">Explore &amp; Learn</h1>
+        <p class="hero-text">
+          Test your mission knowledge, reveal surprising space facts, and unpack the vocabulary astronomers use every day.
+        </p>
+      </div>
+    </section>
+
+    <!-- JavaScript quiz renders questions, feedback, scoring, and retry behaviour -->
+    <section class="section-wrap quiz-section" aria-labelledby="quiz-title">
+      <div class="quiz-panel fade-in">
+        <div class="quiz-topline">
+          <div>
+            <p class="eyebrow">Challenge</p>
+            <h2 id="quiz-title">Space Quiz</h2>
+          </div>
+          <p class="score-counter" id="score-counter" aria-live="polite">Score: 0 / 5</p>
+        </div>
+        <div class="quiz-container" id="quiz-container"></div>
+        <button class="secondary-button" id="try-again" type="button" aria-label="Try the space quiz again">Try Again</button>
+      </div>
+    </section>
+
+    <!-- Random fact generator displays one fact from a hardcoded knowledge bank -->
+    <section class="section-wrap fact-section" aria-labelledby="fact-title">
+      <div class="fact-panel fade-in">
+        <div>
+          <p class="eyebrow">Signal burst</p>
+          <h2 id="fact-title">Did You Know?</h2>
+          <p id="fact-output" class="fact-output" aria-live="polite">
+            Press the button to receive a random space fact from the Big Planetarium archive.
+          </p>
+        </div>
+        <button class="primary-cta button-reset" id="fact-button" type="button" aria-label="Show a random space fact">Generate Fact</button>
+      </div>
+    </section>
+
+    <!-- Glossary accordion defines essential astronomy terms -->
+    <section class="section-wrap glossary-section" aria-labelledby="glossary-title">
+      <div class="section-heading fade-in">
+        <p class="eyebrow">Vocabulary</p>
+        <h2 id="glossary-title">Space Glossary</h2>
+        <p>
+          Expand each term to build a stronger foundation for future planetarium sessions.
+        </p>
+      </div>
+
+      <div class="accordion fade-in">
+        <article class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" id="trigger-galaxy" type="button" aria-expanded="false" aria-controls="panel-galaxy">
+              Galaxy
+            </button>
+          </h3>
+          <div class="accordion-panel" id="panel-galaxy" role="region" aria-labelledby="trigger-galaxy" hidden>
+            <p>A massive system of stars, gas, dust, dark matter, and stellar remnants held together by gravity.</p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" id="trigger-nebula" type="button" aria-expanded="false" aria-controls="panel-nebula">
+              Nebula
+            </button>
+          </h3>
+          <div class="accordion-panel" id="panel-nebula" role="region" aria-labelledby="trigger-nebula" hidden>
+            <p>A cloud of gas and dust in space, often linked to star birth, star death, or light reflected from nearby stars.</p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" id="trigger-light-year" type="button" aria-expanded="false" aria-controls="panel-light-year">
+              Light Year
+            </button>
+          </h3>
+          <div class="accordion-panel" id="panel-light-year" role="region" aria-labelledby="trigger-light-year" hidden>
+            <p>The distance light travels in one year, equal to about 9.46 trillion kilometres.</p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" id="trigger-orbit" type="button" aria-expanded="false" aria-controls="panel-orbit">
+              Orbit
+            </button>
+          </h3>
+          <div class="accordion-panel" id="panel-orbit" role="region" aria-labelledby="trigger-orbit" hidden>
+            <p>The curved path an object follows around a star, planet, moon, or another body because of gravity.</p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" id="trigger-asteroid" type="button" aria-expanded="false" aria-controls="panel-asteroid">
+              Asteroid
+            </button>
+          </h3>
+          <div class="accordion-panel" id="panel-asteroid" role="region" aria-labelledby="trigger-asteroid" hidden>
+            <p>A small rocky object orbiting the Sun, many of which are found in the asteroid belt between Mars and Jupiter.</p>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" id="trigger-black-hole" type="button" aria-expanded="false" aria-controls="panel-black-hole">
+              Black Hole
+            </button>
+          </h3>
+          <div class="accordion-panel" id="panel-black-hole" role="region" aria-labelledby="trigger-black-hole" hidden>
+            <p>A region where gravity is so intense that nothing, not even light, can escape once it crosses the event horizon.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer navigation provides persistent page links -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span aria-hidden="true">🪐</span> Big Planetarium, Bristol</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Milky Way</a>
+        <a href="planets.html">Planets</a>
+        <a href="explore.html">Explore</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
